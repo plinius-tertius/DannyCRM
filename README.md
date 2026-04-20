@@ -1,134 +1,61 @@
-# Project Quickstart
+# DannyCRM
 
-Crée un projet web moderne en quelques minutes avec Claude Code. Setup complet, testé, prêt à développer.
+Lightweight CRM for small sales teams — manage contacts, track deals through a simple pipeline, and give managers an at-a-glance view of team performance.
 
-## Stack incluse
+See `DannyCRM_PRD.md` for full product requirements and `CLAUDE.md` for development conventions.
 
-| Catégorie | Technologies |
-|-----------|-------------|
-| **Build** | Vite |
-| **Frontend** | React 18 + TypeScript |
-| **Styling** | Tailwind CSS + shadcn/ui |
-| **Routing** | React Router v6 |
-| **Data** | TanStack Query |
-| **Forms** | React Hook Form + Zod |
-| **Backend** | Supabase (optionnel) |
+## Stack
 
-## Ce que fait `/initproject`
+- Vite + React 18 + TypeScript
+- Tailwind CSS + shadcn/ui
+- React Router v6
+- TanStack Query
+- React Hook Form + Zod
+- Supabase (DB, Auth, RLS)
+- react-i18next (FR / EN / DE / LU)
 
-```
-PHASE 1 → Questions (nom du projet, besoin backend ?)
-    ↓
-PHASE 2 → Setup technique (Vite, React, Tailwind, i18n, etc.)
-    ↓
-PHASE 3 → Config Supabase (si demandé)
-    ↓
-PHASE 4 → Test de validation (mini-app qui affiche une table Supabase)
-    ↓
-PHASE 5 → Demande ton PRD et nettoie la table de test
-    ↓
-PHASE 6 → Génère CLAUDE.md (conventions génériques)
-    ↓
-PHASE 7 → Crée le repo GitHub et push
-```
-
-## Prérequis
-
-- [Node.js](https://nodejs.org/) 18+
-- [Claude Code](https://claude.com/code) installé
-- [GitHub CLI](https://cli.github.com/) (pour créer le repo automatiquement)
-
-## Utilisation
-
-### 1. Clone ce repo avec le nom de ton projet
+## Getting started
 
 ```bash
-git clone https://github.com/alex-hotton/project-quickstart.git nom-de-ton-projet
-cd nom-de-ton-projet
+npm install
+cp .env.example .env   # then fill in Supabase keys
+npm run dev
 ```
 
-Le dossier cloné sera transformé en ton projet (pas de nouveau dossier créé).
+Open http://localhost:5173
 
-### 2. Lance Claude Code
+## Scripts
 
 ```bash
-claude
+npm run dev      # dev server
+npm run build    # production build
+npm run preview  # preview build
+npm run lint     # lint
 ```
 
-### 3. Exécute la commande
+## Environment
+
+| Variable | Description |
+|----------|-------------|
+| `VITE_SUPABASE_URL` | Supabase project URL |
+| `VITE_SUPABASE_ANON_KEY` | Supabase anon/public key |
+
+## Project structure
 
 ```
-/initproject
+src/
+├── components/      # ui/, layout/, features/
+├── hooks/
+├── lib/
+├── locales/         # fr, en, de, lu
+├── pages/
+├── services/        # supabase client
+└── types/
+
+supabase/
+└── migrations/      # versioned SQL migrations (mandatory)
 ```
 
-### 4. Suis les étapes
+## Database changes
 
-Claude Code va :
-
-1. **Te poser des questions** : nom du projet, besoin d'un backend ?
-2. **Setup le projet** : installe tout, configure Tailwind, shadcn, etc.
-3. **Configurer Supabase** : te guide pour créer le projet et récupérer les clés
-4. **Tester la connexion** : crée une mini-app qui affiche une table de test
-5. **Demander ton PRD** : pour comprendre ce que tu veux construire
-6. **Générer CLAUDE.md** : le contexte complet du projet pour Claude Code
-7. **Créer le repo GitHub** : et push le premier commit
-
-## Résultat final
-
-```
-mon-projet/
-├── src/
-│   ├── components/
-│   │   └── ui/           # Composants shadcn/ui
-│   ├── hooks/            # Custom hooks (+ useAuth si Supabase)
-│   ├── lib/
-│   │   └── utils.ts      # Utilitaires
-│   ├── pages/            # Pages de l'app
-│   ├── services/         # Supabase client
-│   ├── types/            # Types TypeScript
-│   └── App.tsx
-├── CLAUDE.md             # ⭐ Contexte du projet basé sur ton PRD
-├── .env                  # Variables d'environnement
-├── .mcp.json            # Config MCP Supabase
-├── tailwind.config.js
-├── vite.config.ts
-└── README.md
-```
-
-## Le fichier CLAUDE.md
-
-C'est le fichier le plus important. Il contient :
-
-- Description du projet
-- Stack technique
-- Structure des dossiers
-- Fonctionnalités (MVP et futures)
-- Modèle de données
-- Routes/pages
-- Conventions de code
-
-Claude Code le lit automatiquement et comprend ton projet.
-
-## Configuration Supabase
-
-Si tu choisis d'utiliser Supabase, tu auras besoin de :
-
-1. **Créer un projet** sur [supabase.com](https://supabase.com)
-2. **Récupérer tes clés** dans Settings > API :
-   - `VITE_SUPABASE_URL` : URL du projet
-   - `VITE_SUPABASE_ANON_KEY` : Clé anon/public
-   - `service_role key` : Pour le MCP
-
-## Commandes disponibles
-
-Une fois ton projet créé :
-
-```bash
-npm run dev      # Démarre le serveur de dev
-npm run build    # Build pour la production
-npm run preview  # Preview du build
-```
-
-## Support
-
-Des questions ? Ouvre une issue sur ce repo.
+All schema changes go through versioned migrations in `supabase/migrations/`. Never edit the database via the dashboard. RLS is enabled on every table.
