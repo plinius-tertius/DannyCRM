@@ -48,35 +48,7 @@ Exemple : `20250102143000_create_users_table.sql`
 
 ## Internationalisation (i18n)
 
-L'application doit supporter **4 langues** :
-
-| Code | Langue |
-|------|--------|
-| `fr` | Français (défaut) |
-| `en` | English |
-| `de` | Deutsch |
-| `lu` | Lëtzebuergesch |
-
-### Structure des traductions
-
-```
-src/locales/
-├── fr/
-│   └── translation.json
-├── en/
-│   └── translation.json
-├── de/
-│   └── translation.json
-└── lu/
-    └── translation.json
-```
-
-### Règles
-
-- **Aucun texte hardcodé** dans les composants
-- Utiliser `useTranslation()` pour tous les textes
-- Clés de traduction en anglais, format dot notation : `common.buttons.submit`
-- Toujours ajouter les 4 langues en même temps
+v1 is **English-only** per PRD §11. The i18n scaffolding (react-i18next + locale folders) was removed. UI strings live directly in components. If we re-introduce multilingual support post-v1, restore `react-i18next` and the `src/locales/` tree.
 
 ## Responsive Design
 
